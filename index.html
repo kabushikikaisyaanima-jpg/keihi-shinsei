@@ -453,11 +453,11 @@ body.anima-printing>#anima-print-root{display:block!important;position:static!im
 @media print{@page{size:A4 portrait;margin:0}html,body{margin:0!important;padding:0!important;overflow:visible!important;background:white!important}body>:not(#receipt-sheet){display:none!important}#receipt-sheet{position:static!important;padding:0!important;overflow:visible!important;background:white!important}#receipt-sheet .sheet-toolbar{display:none!important}#sheet-pages{max-width:none!important;margin:0!important}#sheet-pages img{width:210mm!important;height:297mm!important;margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always}#sheet-pages img:last-child{break-after:auto;page-break-after:auto}}
 </style></head><body>
 <main class="app"><header class="header-band"><span class="chip">経費申請</span><h1>（株）アニマ社員経費</h1><p class="subtitle">レシートの写真・PDFから経費を登録</p></header>
-<section class="entry-card" id="login-panel"><h2>社員ログイン</h2><form id="login-form"><div class="field"><label for="login-no">氏名</label><select id="login-no" autocomplete="username" required disabled><option value="">社員名を読み込んでいます…</option></select><button id="login-directory-refresh" class="plain-btn" type="button">社員名を更新</button><p class="message" id="login-directory-message" role="status"></p></div><div class="field"><label for="login-pin">携帯電話番号の下4桁</label><input id="login-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="current-password" required></div><button class="submit-btn" id="login-button">ログインする</button><p class="message" id="login-message" role="status"></p></form><button id="admin-open" class="plain-btn" type="button">管理者ログイン（原本受領）</button></section>
-<section class="entry-card" id="admin-panel" hidden><h2>管理者・原本受領チェック</h2>
+<section class="entry-card" id="login-panel"><h2>社員ログイン</h2><form id="login-form"><div class="field"><label for="login-no">氏名</label><select id="login-no" autocomplete="username" required disabled><option value="">社員名を読み込んでいます…</option></select><button id="login-directory-refresh" class="plain-btn" type="button">社員名を更新</button><p class="message" id="login-directory-message" role="status"></p></div><div class="field"><label for="login-pin">携帯電話番号の下4桁</label><input id="login-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="current-password" required></div><button class="submit-btn" id="login-button">ログインする</button><p class="message" id="login-message" role="status"></p></form><button id="admin-open" class="plain-btn" type="button">管理者ログイン</button></section>
+<section class="entry-card" id="admin-panel" hidden><h2>管理者・経費管理</h2>
 <div id="admin-login"><form id="admin-login-form"><div class="field"><label for="admin-email">管理者メールアドレス</label><input id="admin-email" type="email" autocomplete="username" required></div><div class="field"><label for="admin-password">管理者パスワード</label><input id="admin-password" type="password" autocomplete="current-password" required></div><button id="admin-login-button" class="submit-btn" type="submit">管理者ログイン</button></form><button id="admin-back" class="plain-btn" type="button">社員ログインへ戻る</button></div>
 <p id="admin-message" class="message" role="status" aria-live="polite"></p>
-<div id="admin-workspace" hidden><div class="top-actions"><span id="admin-user"></span><button id="admin-logout" class="plain-btn" type="button">管理者ログアウト</button></div><p class="note">原本を受け取った申請にチェックしてください。オレンジ背景が受領済みです。社員の画面にも同じ色が反映されます。</p><div class="field"><label for="admin-employee">社員</label><select id="admin-employee"><option value="">全社員</option></select></div><div class="field"><label for="admin-month">経費計上月</label><select id="admin-month"><option value="">全計上月</option></select></div><div class="field"><label for="admin-status">表示する申請</label><select id="admin-status"><option value="all">すべて</option><option value="no">原本未受領</option><option value="yes">原本受領済み</option></select></div><details id="admin-site-panel"><summary>現場名の登録・削除</summary><p class="note">全社員共通の選択肢です。削除しても過去の申請は残ります。社員画面は再読み込み時、アプリに戻った時、表示中は約1分ごとに反映します。</p><form id="admin-site-form" novalidate><div class="field"><label for="admin-site-name">追加する現場名</label><input id="admin-site-name" type="text" maxlength="120" autocomplete="off"></div><button id="admin-site-add" class="plain-btn" type="submit">現場を追加</button></form><button id="admin-site-refresh" class="plain-btn" type="button">現場一覧を更新</button><p id="admin-site-message" class="message" role="status" aria-live="polite"></p><ul id="admin-site-list"></ul></details><button id="admin-refresh" class="plain-btn" type="button">一覧を更新</button><p id="admin-count" class="note"></p><div id="admin-list"></div></div></section>
+<div id="admin-workspace" hidden><div class="top-actions"><span id="admin-user"></span><button id="admin-logout" class="plain-btn" type="button">管理者ログアウト</button></div><p class="note">原本を受け取った申請にチェックしてください。オレンジ背景が受領済みです。社員の画面にも同じ色が反映されます。</p><div class="field"><label for="admin-employee">社員</label><select id="admin-employee"><option value="">全社員</option></select></div><div class="field"><label for="admin-month">経費計上月</label><select id="admin-month"><option value="">全計上月</option></select></div><div class="field"><label for="admin-status">表示する申請</label><select id="admin-status"><option value="all">すべて</option><option value="no">原本未受領</option><option value="yes">原本受領済み</option></select></div><details id="admin-employee-panel" style="margin:20px 0;padding:14px;border:1px solid var(--border);border-radius:10px"><summary style="font-weight:700;cursor:pointer">社員登録・退職管理／代理申請</summary><p class="note">退職にすると社員ログインから除外します。過去の申請と管理者の代理申請は残ります。</p><form id="admin-employee-form"><div class="field"><label for="new-employee-no">社員番号</label><input id="new-employee-no" inputmode="numeric" pattern="[0-9]{1,12}" type="text" required maxlength="12"></div><div class="field"><label for="new-employee-name">氏名</label><input id="new-employee-name" type="text" required maxlength="100"></div><div class="field"><label for="new-employee-pin">携帯電話番号の下4桁</label><input id="new-employee-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" autocomplete="new-password" required maxlength="4"></div><button id="employee-add" class="plain-btn" type="submit">社員を追加</button></form><button id="employee-refresh" class="plain-btn" type="button">社員一覧を更新</button><p id="employee-admin-message" class="message" role="status"></p><div id="employee-admin-list"></div><div class="field"><label for="proxy-employee">代理申請する社員（退職者を含む）</label><select id="proxy-employee"><option value="">氏名を選択</option></select></div><button id="employee-proxy" class="plain-btn" type="button">代理申請画面を開く</button></details><details id="admin-site-panel"><summary>現場名の登録・削除</summary><p class="note">全社員共通の選択肢です。削除しても過去の申請は残ります。社員画面は再読み込み時、アプリに戻った時、表示中は約1分ごとに反映します。</p><form id="admin-site-form" novalidate><div class="field"><label for="admin-site-name">追加する現場名</label><input id="admin-site-name" type="text" maxlength="120" autocomplete="off"></div><button id="admin-site-add" class="plain-btn" type="submit">現場を追加</button></form><button id="admin-site-refresh" class="plain-btn" type="button">現場一覧を更新</button><p id="admin-site-message" class="message" role="status" aria-live="polite"></p><ul id="admin-site-list"></ul></details><button id="admin-refresh" class="plain-btn" type="button">一覧を更新</button><p id="admin-count" class="note"></p><div id="admin-list"></div></div></section>
 <div id="workspace" hidden><p id="load-status" class="note" role="status"></p><button type="button" class="plain-btn" id="load-retry" hidden>画面を再読み込み</button><div class="top-actions"><span id="user-label"></span><button class="plain-btn" id="logout-button" type="button">ログアウト</button></div>
 <aside id="closing" class="closing"><strong>今月の経費締め</strong><b id="closing-date">確認中…</b><p id="closing-month"></p><button type="button" class="plain-btn" id="closing-retry" hidden>締め日を再確認</button></aside>
 <section class="entry-card"><h2>新規申請</h2><form id="expense-form" novalidate><fieldset id="entry-fields" disabled style="border:0;padding:0;margin:0;min-width:0">
@@ -482,7 +482,7 @@ body.anima-printing>#anima-print-root{display:block!important;position:static!im
 const $ = id => document.getElementById(id);
 const money = value => Number(value || 0).toLocaleString('ja-JP');
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state = { token:'', employeeNo:'', epoch:0, entries:[], ready:false, login:false, loading:false, saving:false, changing:false, receiptVersion:0, preparing:false, scanning:false, receipt:null, receiptLater:false, operationId:'', revision:0, directoryReady:false, directoryLoading:false, loginEmployees:[] };
+const state = { token:'', employeeNo:'', epoch:0, entries:[], ready:false, login:false, loading:false, saving:false, changing:false, receiptVersion:0, preparing:false, scanning:false, receipt:null, receiptLater:false, operationId:'', revision:0, directoryReady:false, directoryLoading:false, loginEmployees:[], proxy:false };
 let pdfLoadingTask=null,pdfDoc=null, pdfPage=1, pdfZoom=1, pdfTask=null, viewerSequence=0, pdfLibrary=null, blobUrl='';
 function message(id,text) { $(id).textContent=text; }
 function errorText(error) { return String(error?.message || error || '操作に失敗しました'); }
@@ -571,6 +571,7 @@ function resetForm() {
 }
 function showLogin(text='') {
   captureRecovery();
+  state.proxy=false;$('logout-button').textContent='ログアウト';
   state.epoch++;state.token='';state.employeeNo='';state.ready=false;state.entries=[];state.login=false;state.loading=false;state.saving=false;state.changing=false;
   stored('');closeReceiptSheet();closeViewer();clearReceipt();$('expense-form').reset();$('employeeNo').value='';
   $('workspace').hidden=true;$('login-panel').hidden=false;$('entries-list').replaceChildren();$('draft-list').replaceChildren();message('draft-message','');message('login-message',text);syncControls();
@@ -607,7 +608,7 @@ async function load() {
     }
     state.employeeNo=String(data.employeeNo);state.entries=data.expenses;state.ready=true;
     $('login-panel').hidden=true;$('workspace').hidden=false;
-    message('user-label',data.employeeName+' さん');$('employeeNo').value=data.employeeNo+'：'+data.employeeName;
+    message('user-label',(state.proxy?'管理者代理：':'')+data.employeeName+' さん');$('employeeNo').value=data.employeeNo+'：'+data.employeeName;
     setOptions(data.projects);renderEntries();message('load-status','');
     refreshClosing(epoch);await restoreRecovery();
   }catch(error) {
@@ -913,7 +914,7 @@ function bind() {
   $('ocr-complete-ok').onclick=()=>{$('ocr-complete-dialog').close();$('expenseDate').scrollIntoView({behavior:'smooth',block:'center'});$('expenseDate').focus({preventScroll:true});};
   $('clear-receipt').onclick=()=>{clearReceipt(true);captureRecovery();};$('ocr-stop').onclick=stopOcr;$('ocr-retry').onclick=()=>runOcr();
   $('refresh').onclick=()=>load();$('load-retry').onclick=()=>load();$('closing-retry').onclick=()=>refreshClosing();
-  $('logout-button').onclick=()=>{if((state.receipt||state.receiptLater) && !confirm('入力中の内容を破棄してログアウトしますか？'))return;const token=state.token;forgetRecovery();state.ready=false;showLogin();call('expenseRpc',[token,'logout',{}],10000).catch(()=>{});};
+  $('logout-button').onclick=()=>{if(state.proxy){exitEmployeeProxy();return;}if((state.receipt||state.receiptLater) && !confirm('入力中の内容を破棄してログアウトしますか？'))return;const token=state.token;forgetRecovery();state.ready=false;showLogin();call('expenseRpc',[token,'logout',{}],10000).catch(()=>{});};
   $('viewer-close').onclick=closeViewer;document.addEventListener('keydown',event=>{if(event.key==='Escape')closeViewer();});
   $('preview-action').onclick=()=>{if(state.receipt){const sequence=startViewer();showReceipt(state.receipt.data,state.receipt.name,sequence,state.receipt.preview);}};
   window.addEventListener('beforeunload',event=>{if(state.receipt||state.receiptLater){event.preventDefault();event.returnValue='';}});
@@ -1097,12 +1098,12 @@ $('sheet-print').onclick=printMountingSheet;
 
 const receiptAdmin={token:'',email:'',entries:[],busy:false,loading:false,epoch:0};
 function showReceiptAdmin(){
-  resetAdminSites();$('login-panel').hidden=true;$('admin-panel').hidden=false;
+  resetAdminEmployees();resetAdminSites();$('login-panel').hidden=true;$('admin-panel').hidden=false;
   $('admin-login').hidden=false;$('admin-workspace').hidden=true;
   message('admin-message','');$('admin-password').value='';
 }
 function adminControls(){
-  const busy=receiptAdmin.busy||receiptAdmin.loading;
+  const busy=receiptAdmin.busy||receiptAdmin.loading||adminEmployees.busy;
   $('admin-login-button').disabled=busy;$('admin-refresh').disabled=busy;$('admin-logout').disabled=busy;
   for(const node of $('admin-list').querySelectorAll('input'))node.disabled=busy || node.dataset.unavailable==='true';
 }
@@ -1179,13 +1180,13 @@ $('admin-login-form').onsubmit=async event=>{
     $('admin-login').hidden=true;$('admin-workspace').hidden=false;message('admin-user',result.email);
   }catch(error){message('admin-message',errorText(error));}
   finally{receiptAdmin.busy=false;adminControls();}
-  if(receiptAdmin.token){await adminLoad();await loadAdminSites();}
+  if(receiptAdmin.token){await adminLoad();await loadAdminSites();await loadAdminEmployees();}
 };
 $('admin-refresh').onclick=adminLoad;
 for(const id of ['admin-employee','admin-month','admin-status'])$(id).onchange=renderAdminReceipts;
 $('admin-logout').onclick=async()=>{
-  if(adminSites.busy||adminSites.loading)return;
-  const token=receiptAdmin.token;receiptAdmin.epoch++;receiptAdmin.token='';receiptAdmin.entries=[];$('admin-list').replaceChildren();resetAdminSites();
+  if(adminSites.busy||adminSites.loading||adminEmployees.busy)return;
+  resetAdminEmployees();const token=receiptAdmin.token;receiptAdmin.epoch++;receiptAdmin.token='';receiptAdmin.entries=[];$('admin-list').replaceChildren();resetAdminSites();
   $('admin-workspace').hidden=true;$('admin-login').hidden=false;message('admin-message','ログアウトしました。');
   try{await call('receiptAdminRpc',[token,'logout',{}],10000);}catch(_){}
 };
@@ -1267,6 +1268,69 @@ async function refreshProjectChoices(){
 setInterval(refreshProjectChoices,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshProjectChoices();});
 
+
+const adminEmployees={employees:[],version:'',busy:false};
+function employeeAdminControls(){
+ const disabled=adminEmployees.busy||!receiptAdmin.token;
+ for(const id of ['employee-add','new-employee-no','new-employee-name','new-employee-pin','proxy-employee','employee-proxy'])$(id).disabled=disabled||!adminEmployees.version;
+ $('employee-refresh').disabled=disabled;
+ for(const button of $('employee-admin-list').querySelectorAll('button'))button.disabled=disabled||!adminEmployees.version||button.dataset.historical==='true';
+ adminControls();
+}
+function resetAdminEmployees(){
+ adminEmployees.employees=[];adminEmployees.version='';$('employee-admin-list').replaceChildren();$('proxy-employee').replaceChildren(new Option('氏名を選択',''));$('admin-employee-form').reset();message('employee-admin-message','');employeeAdminControls();
+}
+function renderAdminEmployees(result){
+ if(!Array.isArray(result?.employees)||typeof result.version!=='string')throw new Error('社員一覧を確認できませんでした');
+ adminEmployees.employees=result.employees;adminEmployees.version=result.version;
+ const list=$('employee-admin-list'),select=$('proxy-employee'),selected=select.value;
+ list.replaceChildren();select.replaceChildren(new Option('氏名を選択',''));
+ for(const e of result.employees){
+   const line=document.createElement('div');line.className='directory-item';
+   const label=document.createElement('span');label.className='dname';label.textContent=e.employeeNo+'：'+e.employeeName+(e.retired?'（退職）':'（在籍）');
+   const button=document.createElement('button');button.type='button';button.className=e.retired?'edit-link':'del-link';button.textContent=e.historicalOnly?'履歴のみ':e.retired?'在籍に戻す':'退職';button.dataset.historical=String(!!e.historicalOnly);
+   button.onclick=()=>{if(e.historicalOnly)return;if(confirm(e.employeeName+(e.retired?'を在籍に戻しますか？':'を退職扱いにしますか？ 社員ログインから除外され、履歴は残ります。')))changeAdminEmployee(e.retired?'employeeRestore':'employeeRetire',{employeeNo:e.employeeNo});};
+   line.append(label,button);list.append(line);select.add(new Option(e.employeeName+'（'+e.employeeNo+(e.retired?'・退職':'')+'）',e.employeeNo));
+ }
+ select.value=selected;employeeAdminControls();
+}
+async function loadAdminEmployees(){
+ if(adminEmployees.busy||!receiptAdmin.token)return;
+ const epoch=receiptAdmin.epoch;adminEmployees.busy=true;employeeAdminControls();message('employee-admin-message','社員一覧を読み込んでいます…');
+ try{const result=await adminCall('employees');if(epoch!==receiptAdmin.epoch)return;renderAdminEmployees(result);message('employee-admin-message','');}
+ catch(e){if(epoch===receiptAdmin.epoch)message('employee-admin-message',errorText(e));}
+ finally{adminEmployees.busy=false;employeeAdminControls();}
+}
+async function changeAdminEmployee(action,data){
+ if(adminEmployees.busy||!receiptAdmin.token||!adminEmployees.version)return;
+ const epoch=receiptAdmin.epoch;adminEmployees.busy=true;employeeAdminControls();
+ try{const result=await adminCall(action,{...data,expectedVersion:adminEmployees.version});if(epoch!==receiptAdmin.epoch)return;renderAdminEmployees(result);if(action==='employeeAdd')$('admin-employee-form').reset();message('employee-admin-message','保存しました。社員ログインの一覧は更新時に反映されます。');}
+ catch(e){if(epoch===receiptAdmin.epoch)message('employee-admin-message',errorText(e)+' 一覧を更新してください。');}
+ finally{ $('new-employee-pin').value='';adminEmployees.busy=false;employeeAdminControls();}
+}
+async function startEmployeeProxy(){
+ if(adminEmployees.busy||!receiptAdmin.token)return;
+ const no=$('proxy-employee').value;if(!no){message('employee-admin-message','社員を選択してください');return;}
+ const epoch=receiptAdmin.epoch;adminEmployees.busy=true;employeeAdminControls();
+ try{
+  const result=await adminCall('employeeProxy',{employeeNo:no});if(epoch!==receiptAdmin.epoch)return;
+  if(!result?.token||String(result.employeeNo)!==no)throw new Error('代理申請の認証に失敗しました');
+  state.epoch++;state.proxy=true;state.token=result.token;state.employeeNo=no;state.ready=false;state.entries=[];clearReceipt();$('expense-form').reset();$('expenseDate').value=today();$('employeeNo').value=no+'：'+result.employeeName;
+  $('admin-panel').hidden=true;$('login-panel').hidden=true;$('workspace').hidden=false;$('logout-button').textContent='管理者画面に戻る';message('user-label','管理者代理：'+result.employeeName+' さん');await load();
+ }catch(e){message('employee-admin-message',errorText(e));}
+ finally{adminEmployees.busy=false;employeeAdminControls();}
+}
+async function exitEmployeeProxy(){
+ if(state.saving||state.changing)return;
+ if((state.receipt||state.receiptLater||$('amount').value||$('memo1').value||$('memo2').value||$('memo3').value)&&!confirm('入力中の内容を破棄して管理者画面に戻りますか？'))return;
+ const token=state.token;state.ready=false;showLogin();$('login-panel').hidden=true;$('admin-panel').hidden=false;
+ try{await call('expenseRpc',[token,'logout',{}],10000);}catch(_){}
+ if(receiptAdmin.token){$('admin-workspace').hidden=false;$('admin-login').hidden=true;await adminLoad();await loadAdminEmployees();}
+}
+$('admin-employee-form').onsubmit=e=>{e.preventDefault();changeAdminEmployee('employeeAdd',{employeeNo:$('new-employee-no').value,employeeName:$('new-employee-name').value,phone4:$('new-employee-pin').value});};
+$('employee-refresh').onclick=loadAdminEmployees;
+$('employee-proxy').onclick=startEmployeeProxy;
+
 bind();$('expenseDate').value=today();syncControls();
 // R19 restores only this tab's token, and verifies its employee with the server before restoring inputs.
 let deferredReceiptUpload=null;
@@ -1306,10 +1370,12 @@ async function recoveryRecord(action,key,value){
  const db=await recoveryDatabase();return new Promise((resolve,reject)=>{const tx=db.transaction('drafts',action==='get'?'readonly':'readwrite'),store=tx.objectStore('drafts');const r=action==='get'?store.get(key):action==='delete'?store.delete(key):store.put(value,key);let result;r.onsuccess=()=>result=r.result;tx.oncomplete=()=>resolve(result);tx.onerror=tx.onabort=()=>reject(tx.error||new Error('保管失敗'));});
 }
 function forgetRecovery(){
+ if(state.proxy)return;
  const old=recoveryState;recoveryState=null;recoveryReceiptRef=null;try{sessionStorage.removeItem(recoverySessionKey);}catch(_){}
  if(old?.key)recoveryWrite=recoveryWrite.catch(()=>{}).then(()=>recoveryRecord('delete',old.key)).catch(()=>{});
 }
 function captureRecovery(){
+ if(state.proxy)return;
  if(recoveryRestoring||!state.ready||!state.employeeNo)return;
  if(recoveryState&&recoveryState.employeeNo!==state.employeeNo)forgetRecovery();
  const values=Object.fromEntries(recoveryFields.map(id=>[id,$(id).value]));
@@ -1323,10 +1389,12 @@ function captureRecovery(){
  }
 }
 async function preserveCameraFile(file){
+ if(state.proxy)return;
  captureRecovery();if(!recoveryState){recoveryState={key:newId(),employeeNo:state.employeeNo,updated:Date.now(),values:Object.fromEntries(recoveryFields.map(id=>[id,$(id).value])),receiptLater:false,operationId:'',hasReceipt:false};}
  const key=recoveryState.key;try{sessionStorage.setItem(recoverySessionKey,JSON.stringify(recoveryState));await recoveryWrite;await recoveryRecord('put',key,{receipt:null,pendingFile:file});recoveryReceiptRef=null;}catch(_){recoveryStorageIssue();}
 }
 async function restoreRecovery(){
+ if(state.proxy)return;
  if(recoveryRestoring||!recoveryState||!state.ready)return;
  if(recoveryState.employeeNo!==state.employeeNo||Date.now()-recoveryState.updated>24*60*60*1000){forgetRecovery();return;}
  const saved=recoveryState,epoch=state.epoch;
